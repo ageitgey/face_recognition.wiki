@@ -1,3 +1,1 @@
-Frequently Asked Questions
-
-* [How do I save face encodings to a file?]()
+The face_recognition wiki has answers to common questions!
