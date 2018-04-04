@@ -1,3 +1,22 @@
+##### Question: What are some tricks I can use to improve face recognition accuracy?
+
+First, you can use jittering when creating face encodings:
+
+```python
+face_encodings = face_recognition.face_encodings(face_image, num_jitters=100)
+```
+
+That will tell dlib to randomly distort your image 100 times (randomly zoomed, rotated, translated, flipped), take the encoding of each version of the image and return the average. This can give you more generic face encodings that work better in some cases with the tradeoff that the algorithm will run more slowly. Whether or not the increase in accuracy is worth the slower runtime depends on your use case.
+
+Second, if you notice that same faces are not detected at all in your original images, you might try using upsampling when looking for faces in the images:
+
+```python
+face_locations = face_recognition.face_locations(face_image, number_of_times_to_upsample=2)
+face_encodings = face_recognition.face_encodings(face_image, known_face_locations=face_locations, num_jitters=100)
+```
+
+Passing `number_of_times_to_upsample=2` means that the original image will be scaled up twice when looking for faces. This can help find smaller faces in the image that might otherwise be missed but it will cause everything to run much more slowly since the input image will now be much larger.
+
 ##### Question: Face recognition works well with European individuals, but overall accuracy is lower with Asian individuals.
 
 This is a real problem. The face recognition model is only as good as the training data. Since the face recognition model was trained using public datasets built pictures scraped from websites (celebrities, etc), it only works as well as the source data. Those public datasets are not evenly distributed amongst all individuals from all countries.
