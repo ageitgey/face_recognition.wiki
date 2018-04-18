@@ -1,3 +1,15 @@
+##### Question: I'm getting false positives. How can I make face comparisons more strict?
+
+Faces in this system are encoded and represented as 128-dimension points in space (called face vectors). By default, faces are considered a match if the euclidean distance between the face vectors is 0.6 or less.
+
+You can control how strict the comparison is by passing a `tolerance` parameter to the `compare_faces()` function:
+
+```python
+results = face_recognition.compare_faces(known_face_encodings, face_encoding_to_check, tolerance=0.5)
+```
+
+Using tolerance values lower than 0.6 will make the comparison more strict.
+
 ##### Question: What are some tricks I can use to improve face recognition accuracy?
 
 First, you can use jittering when creating face encodings:
