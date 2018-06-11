@@ -7,6 +7,18 @@ You'll need to recompile `dlib` after [making the code change outlined here](htt
 
 Your webcam probably isn't set up correctly with OpenCV. [Look here for more](https://github.com/ageitgey/face_recognition/issues/21#issuecomment-287779524).
 
+##### Issue: `Assertion failed (ssize.width > 0 && ssize.height > 0)` when running the webcam examples.
+
+Same issue as above - your webcam probably isn't set up correctly with OpenCV. That could be because the webcam isn't working at all or it could be an issue specific to it talking to OpenCV (or how OpenCV was compiled). 
+
+To check your camera, run a normal webcam viewer app and make sure that works before doing anything else.
+
+If you are running your code inside a VM, make sure your vm host software (i.e. VM Ware) is properly set up to expose the camera inside the VM and that other video applications inside the VM can access and see use camera correctly. 
+
+If none of that works, you might have to re-compile OpenCV to make sure it was compiled with webcam support.
+
+Unfortunately this problem is somewhat specific to your computer so there isn't a single answer that will fix it for everyone. [Look here for more](https://github.com/ageitgey/face_recognition/issues/21#issuecomment-287779524).
+
 ##### Issue: `MemoryError` when running `pip2 install face_recognition`
 
 The face_recognition_models file is too big for your available pip cache memory. Instead,
