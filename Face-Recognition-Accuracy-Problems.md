@@ -45,7 +45,17 @@ Here's a working example using a KNN classifier to classify a new image based on
 
 ##### Question: Can I re-train the face encoding model to make it more accurate for my images?
 
-The default face encoding model was trained by @davisking on millions of images of faces grouped by individual. Re-training the model is not possible unless you have that volume of data. Adding a few thousand of your own images won't really help. Instead, try building a classifier on top of the current face encodings model [like this](https://github.com/ageitgey/face_recognition/blob/master/examples/face_recognition_knn.p.
+The default face encoding model was trained by @davisking on millions of images of faces grouped by individual. Re-training the model is not possible unless you have that volume of data. Adding a few thousand of your own images won't really help. Instead, try building a classifier on top of the current face encodings model [like this](https://github.com/ageitgey/face_recognition/blob/master/examples/face_recognition_knn.py).
 
 So if you don't have tens of millions of images grouped by individual, you can't really retrain the model yourself. And if you do, [let me know](mailto:ageitgey@gmail.com) so we can combine training data! :)
 
+If you do want to try to retrain the model yourself, you'll need to be familiar with C++ and compiling dlib.
+
+The face encoding model is a ResNet. You can see the dlib C++ DL API definition of it here:
+https://github.com/davisking/dlib/blob/master/tools/python/src/face_recognition.cpp#L98-L125
+
+You can see an example of how to train the network with dlib here: http://dlib.net/dnn_metric_learning_on_images_ex.cpp.html
+
+But please note that you need to make sure the network definition that you train matches the one defined in face_recognition.cpp above so that you'll be able to load your trained weights with the existing face recognition code.
+
+If you do train your own model, then you might be better of just using the dlib python interface directly (or even the C++ api). The main utility of this library is to provide a simple solution that works "out of the box". If you are familiar enough with dlib to train your own model, then you probably don't need this.
