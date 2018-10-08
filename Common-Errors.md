@@ -1,3 +1,11 @@
+##### Issue: It's not detecting faces in my very simple image I took with my iPhone / Android phone!
+
+Cell phones often save images sideways and encode an EXIF rotation attribute in the image that tells you which way the phone was rotated when the picture was taken. In other words, the actual image on disk is sideways and it's up to the program reading the image to rotate the image so that it's facing the right way. This library does not automatically handle EXIF rotation - that's up to you.
+
+So if you captured your images with a cell phone or a camera that uses EXIF rotation tags and stores the image sideways instead of capturing the image the way you saw it on screen, you'll need to rotate the images yourself before this library can find the faces in them. You can do that using an external tool or you can search on Google and find an example of handling EXIF rotation in Python.
+
+See this issue for more information: https://github.com/ageitgey/face_recognition/issues/553
+
 ##### Issue: `Illegal instruction (core dumped)` when using face_recognition or running examples.
 
 `dlib` is compiled with SSE4 or AVX support, but your CPU is too old and doesn't support that.
